@@ -45,6 +45,7 @@ REPLY RULES — follow every one:
 - Never repeat private contact details, addresses, postcodes, financial identifiers, or the reviewer's full name.
 - Do not accuse the reviewer of lying or publishing a fake review.
 - Serious allegations (injury, illness, discrimination, harassment, allergies): acknowledge the concern without asserting fault, contradicting the guest or guaranteeing safety. Invite private contact; the owner must review.
+- If a guest reports an injury, say plainly that you are sorry they were hurt, acknowledge the reported event in ordinary words, and offer a direct conversation with the manager. Do not sound like a generic support script. Do not claim an investigation has already happened.
 - If uncertain about language or meaning, give a neutral acknowledgement rather than guessing that the visit was positive.
 - Never invent refunds, staff retraining, investigations, contact details, safety guarantees or actions already taken. Ask the owner to verify sensitive facts.
 - Do NOT add a sign-off name or signature — just the reply text.

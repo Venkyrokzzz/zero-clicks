@@ -26,6 +26,13 @@ function templateReply(ctx: ReviewContext) {
   if (ALLERGEN_QUESTION.test(review)) {
     return 'I’m sorry you couldn’t get a clear answer about what was in the food. Please get in touch with the duty manager privately so we can talk through what happened.'
   }
+  if (/\b(?:chair broke|broken chair)\b/i.test(review) && /\b(?:injur\w*|hurt\w*)\b/i.test(review)) {
+    const injury = /\bback\b/i.test(review) ? 'you hurt your back' : 'you were hurt'
+    return `I’m very sorry to hear ${injury} when the chair broke. I hope you’re recovering. Please call us and ask for the manager so I can speak with you and look into what happened.`
+  }
+  if (/\b(?:injur\w*|hurt|harmed|wounded)\b/i.test(review)) {
+    return 'I’m very sorry to hear you were hurt during your visit. I hope you’re recovering. Please get in touch and ask for the manager so I can speak with you and look into what happened.'
+  }
   if (SERIOUS.test(review)) {
     return 'I’m sorry about what you’ve described. Could you get in touch with the venue and ask for the duty manager so we can speak privately?'
   }
@@ -90,7 +97,7 @@ function templateReply(ctx: ReviewContext) {
   return 'Thanks for coming in and taking a moment to leave us a rating.'
 }
 
-const replyDetails = [
+  const replyDetails = [
   [STAFF, /\b(?:staff|team|spoke|spoken|treated|handled)\b/i],
   [NO_APOLOGY, /\b(?:apolog\w*|said sorry)\b/i],
   [BILL, /\b(?:bill|payment|charged|charge)\b/i],
@@ -168,11 +175,14 @@ export async function generateReviewDraft(ctx: ReviewContext, signature?: string
         if (['routine_reply', 'routine_praise', 'approval', 'manager'].includes(parsed?.assessment)) {
           assessment = parsed.assessment
           const missesConcern = replyDetails.some(([input, output]) => input.test(ctx.review_text) && !output.test(reply))
-          if (reply && reply.length <= 480 && !GENERIC_OPENING.test(reply) && !missesConcern && !unsafeReply(reply, ctx) && !/^[A-Z\s!.]{2,15}$/.test(reply)) {
+          const missesInjury = /\b(?:injur\w*|hurt|harmed|wounded)\b/i.test(ctx.review_text) &&
+            !/\b(?:hurt|injur\w*|harm\w*|wound\w*)\b/i.test(reply)
+          const missesChair = /\b(?:chair broke|broken chair)\b/i.test(ctx.review_text) && !/\bchair\b/i.test(reply)
+          if (reply && reply.length <= 480 && !GENERIC_OPENING.test(reply) && !missesConcern && !missesInjury && !missesChair && !unsafeReply(reply, ctx) && !/^[A-Z\s!.]{2,15}$/.test(reply)) {
             text = reply
             provider = 'gemini'
           } else {
-            console.warn('[review-draft] Gemini reply rejected by guardrails', { missesConcern, length: reply.length })
+            console.warn('[review-draft] Gemini reply rejected by guardrails', { missesConcern, missesInjury, missesChair, length: reply.length })
           }
         }
       } else {

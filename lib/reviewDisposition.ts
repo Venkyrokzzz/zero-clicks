@@ -8,7 +8,7 @@ export const SERIOUS = new RegExp(
     /\b(?:raw|undercooked)\s+(?:chicken|poultry|pork|burger|mince|sausage|fish|mussels|oysters|seafood)\b/.source,
     /\b(?:chicken|poultry|pork|burger|mince|sausage|fish|mussels|oysters|seafood)\s+(?:was|were|came out)\s+(?:raw|undercooked)\b/.source,
     /cross.?contaminat/.source,
-    /injur|ambulance|paramedic|\bA\s*&\s*E\b|hospital|choked|scald(?:ed|ing)|blister|slipped|tripped|fainted|broken chair|fell (?:down|off|over)/.source,
+    /injur|\b(?:hurt|harmed|wounded)\b|ambulance|paramedic|\bA\s*&\s*E\b|hospital|choked|scald(?:ed|ing)|blister|slipped|tripped|fainted|broken chair|fell (?:down|off|over)/.source,
     /unsafe|assault|threat|spik(?:e[ds]?|ing)|shoved|punched|grabbed\s+(?:my|our|his|her)|brawl/.source,
     /\b(?:1[0-7]|underage|under age|without checking id)\b[^.!?]{0,40}\b(?:alcohol|drink|pint|vodka|beer|wine|served)\b|\bserved\s+(?:my\s+)?1[0-7][- ]year[- ]old\b/.source,
     /discrimin|racis|homophob|transphob|sexis|ableis|\bslurs?\b/.source,

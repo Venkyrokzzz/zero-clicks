@@ -200,6 +200,7 @@ test('new customer signs up, activates Founding, connects, and publishes an appr
       assert.equal(options.headers['x-goog-api-key'], 'fixture-gemini-key');
       const prompt = JSON.parse(options.body);
       const input = JSON.parse(prompt.contents[0].parts[0].text);
+      if (input.review.text.includes('chair broke')) return Response.json({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ reply: 'I’m sorry about what you’ve described. Please ask for the duty manager.', assessment: 'manager' }) }] } }] });
       assert.match(input.review.text, /Great food|Loved the atmosphere/);
       assert.ok([4, 5].includes(input.review.rating));
       assert.equal(Object.hasOwn(input, 'manager_name'), false);
@@ -655,6 +656,8 @@ test('new customer signs up, activates Founding, connects, and publishes an appr
   const sensitive = await importNew('sensitive', 5, 'The chair broke and I injured my back.');
   assert.equal(sensitive.status, 'pending');
   assert.match(sensitive.attention_reason, /safety|welfare/);
+  assert.match(sensitive.draft_response, /hurt your back when the chair broke/);
+  assert.match(sensitive.draft_response, /hope you’re recovering/);
   const prior = await importNew('prior', 3, '', new Date(0).toISOString());
   assert.equal(prior.status, 'pending');
   const otherVenue = await importNew('other-venue', 4, '', storedConsent.auto_publish_enabled_at, '999');
@@ -770,6 +773,7 @@ test('new customer signs up, activates Founding, connects, and publishes an appr
     [2, 'Nobody could tell me if the gravy contained dairy.', 'manager', /couldn’t get a clear answer.*privately/],
     [1, 'They served us the wrong order.', 'routine_reply', /served the wrong order/],
     [5, 'The staff were rude and made things worse. Nobody apologised.', 'manager', /things got worse.*apology.*privately/],
+    [5, 'I got hurt during my visit.', 'manager', /sorry to hear you were hurt.*recovering/i],
   ]) {
     const outcome = await draftReply({ ...sampleContext, rating, review_text });
     assert.equal(outcome.disposition, expectedDisposition === 'manager' ? 'manager' : 'approval', review_text);
