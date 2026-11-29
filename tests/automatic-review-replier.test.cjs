@@ -774,6 +774,15 @@ test('new customer signs up, activates Founding, connects, and publishes an appr
     [1, 'They served us the wrong order.', 'routine_reply', /served the wrong order/],
     [5, 'The staff were rude and made things worse. Nobody apologised.', 'manager', /things got worse.*apology.*privately/],
     [5, 'I got hurt during my visit.', 'manager', /sorry to hear you were hurt.*recovering/i],
+    [5, 'Loved the Sunday roast, but I slipped on a wet floor and hurt my wrist.', 'manager', /slipped and hurt your wrist/],
+    [4, 'The server spilled hot coffee and scalded my arm.', 'manager', /scalded during your visit/],
+    [5, 'Great atmosphere, but a broken chair hurt my child.', 'manager', /your child was hurt when the chair broke/],
+    [2, 'I fell on a loose step. My ankle is swollen.', 'manager', /fell and hurt your ankle/],
+    [5, 'The food tasted good but I had an allergic reaction to the dessert.', 'manager', /allergic reaction/],
+    [1, 'I think I got food poisoning after lunch here.', 'manager', /became unwell/],
+    [3, 'A glass shard cut my lip.', 'manager', /cut your lip on glass/],
+    [4, 'The waiter hurt my feelings when he laughed at me.', 'manager', /way you were treated/],
+    [5, 'The chair was broken, but nobody got hurt.', 'manager', /problem with a chair/],
   ]) {
     const outcome = await draftReply({ ...sampleContext, rating, review_text });
     assert.equal(outcome.disposition, expectedDisposition === 'manager' ? 'manager' : 'approval', review_text);

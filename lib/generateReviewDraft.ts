@@ -23,15 +23,40 @@ function unsafeReply(reply: string, ctx: ReviewContext) {
 // Use fixed wording for recognised details. Never interpolate raw review text.
 function templateReply(ctx: ReviewContext) {
   const review = ctx.review_text
+  const speakToManager = 'Please get in touch and ask for the manager so I can speak with you and look into what happened.'
   if (ALLERGEN_QUESTION.test(review)) {
     return 'I’m sorry you couldn’t get a clear answer about what was in the food. Please get in touch with the duty manager privately so we can talk through what happened.'
   }
   if (/\b(?:chair broke|broken chair)\b/i.test(review) && /\b(?:injur\w*|hurt\w*)\b/i.test(review)) {
+    if (/\b(?:my|our)\s+child\b/i.test(review)) {
+      return `I’m very sorry to hear your child was hurt when the chair broke. I hope they’re recovering. ${speakToManager}`
+    }
     const injury = /\bback\b/i.test(review) ? 'you hurt your back' : 'you were hurt'
     return `I’m very sorry to hear ${injury} when the chair broke. I hope you’re recovering. Please call us and ask for the manager so I can speak with you and look into what happened.`
   }
-  if (/\b(?:injur\w*|hurt|harmed|wounded)\b/i.test(review)) {
-    return 'I’m very sorry to hear you were hurt during your visit. I hope you’re recovering. Please get in touch and ask for the manager so I can speak with you and look into what happened.'
+  if (/\b(?:slipped|tripped|fell)\b/i.test(review)) {
+    const movement = /\bslipped\b/i.test(review) ? 'slipped' : /\btripped\b/i.test(review) ? 'tripped' : 'fell'
+    const injury = /\b(?:wrist|ankle|back|arm|leg|head)\b/i.exec(review)?.[0].toLowerCase()
+    const detail = injury && /\b(?:hurt|injur\w*|swollen)\b/i.test(review) ? ` and hurt your ${injury}` : ''
+    return `I’m sorry to hear you ${movement}${detail} during your visit. I hope you’re okay. ${speakToManager}`
+  }
+  if (/\bscald(?:ed|ing)\b/i.test(review)) {
+    return `I’m very sorry to hear you were scalded during your visit. I hope you’re okay. ${speakToManager}`
+  }
+  if (/\ballergic reaction\b/i.test(review)) {
+    return `I’m very sorry to hear you had an allergic reaction after your visit. I hope you’re okay. ${speakToManager}`
+  }
+  if (/\b(?:food poisoning|made me sick|got sick|fell ill|vomit|threw up)\b/i.test(review)) {
+    return `I’m sorry to hear you became unwell after your visit. I hope you’re feeling better. ${speakToManager}`
+  }
+  if (/\b(?:glass|shard)\b[^.!?]{0,30}\bcut\b|\bcut\b[^.!?]{0,30}\b(?:glass|shard|lip)\b/i.test(review)) {
+    return `I’m very sorry to hear you cut your lip on glass during your visit. I hope you’re okay. ${speakToManager}`
+  }
+  if (/\b(?:injur\w*|(?:I|we|he|she|they|my child|our child|someone)\s+(?:(?:got|was)\s+)?hurt|hurt\s+(?:my|our|his|her|their)\s+(?:back|arm|wrist|ankle|leg|hand|head|neck|shoulder|child)|harmed|wounded)\b/i.test(review)) {
+    return `I’m very sorry to hear you were hurt during your visit. I hope you’re recovering. ${speakToManager}`
+  }
+  if (/\b(?:chair broke|broken chair|chair (?:was|is) broken)\b/i.test(review)) {
+    return `I’m sorry to hear there was a problem with a chair during your visit. ${speakToManager}`
   }
   if (SERIOUS.test(review)) {
     return 'I’m sorry about what you’ve described. Could you get in touch with the venue and ask for the duty manager so we can speak privately?'
