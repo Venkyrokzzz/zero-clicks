@@ -37,7 +37,7 @@ Sources: [ICO privacy notice guide](https://ico.org.uk/for-organisations/advice-
 
 ## Operational checks after deployment
 
-1. Confirm the scheduled GitHub Action still calls the protected poll endpoint every 30 minutes and alert on failed runs. A code-level 28-day rule is insufficient if the scheduler stops.
+1. Confirm the scheduled GitHub Action and the daily Vercel Cron both call the protected poll endpoint. GitHub's actual run times have been less frequent than its configured 30-minute schedule, so the Vercel trigger provides a separate daily path. Alert on failed runs; a code-level 28-day rule is insufficient if both schedulers stop.
 2. Confirm expired Google rows have null review content and `publication_blocked = true`, while sent activity timestamps remain.
 3. Disconnect and reconnect a test venue. Automatic publishing must remain off until the owner explicitly turns it on again.
 4. Import a fresh test review and confirm the owner inbox, automatic routing and publisher still work. Do not publish a fabricated review to Google.
