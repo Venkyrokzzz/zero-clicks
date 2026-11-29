@@ -100,7 +100,7 @@ export default function ReviewHandoff() {
                   </button>
                 ))}
               </div>
-              <p className={s.destination}>{needsAttention ? "Needs attention · Owner inbox" : "Automatic queue · Publishes on Google"}<small>{needsAttention ? "Held for approval" : "Auto-reply enabled"}</small></p>
+              <p className={s.destination}>{needsAttention ? "Needs attention · Owner inbox" : "Automatic queue · Publishes on Google"}<small>{needsAttention ? "Private draft · Not sent to Google" : "Auto-reply enabled"}</small></p>
             </div>
           </li>
           <li className={s.reply}>

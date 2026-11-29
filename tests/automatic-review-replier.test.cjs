@@ -655,9 +655,11 @@ test('new customer signs up, activates Founding, connects, and publishes an appr
   assert.equal(mixed.draft_response, mixedDraft);
   const sensitive = await importNew('sensitive', 5, 'The chair broke and I injured my back.');
   assert.equal(sensitive.status, 'pending');
+  assert.equal(sensitive.automatically_approved, false);
   assert.match(sensitive.attention_reason, /safety|welfare/);
   assert.match(sensitive.draft_response, /hurt your back when the chair broke/);
   assert.match(sensitive.draft_response, /hope you’re recovering/);
+  assert.doesNotMatch(sensitive.draft_response, /speak with you|ask for the manager/i);
   const prior = await importNew('prior', 3, '', new Date(0).toISOString());
   assert.equal(prior.status, 'pending');
   const otherVenue = await importNew('other-venue', 4, '', storedConsent.auto_publish_enabled_at, '999');
@@ -667,6 +669,8 @@ test('new customer signs up, activates Founding, connects, and publishes an appr
   assert.equal((await setAuto(false)).status, 200);
   tables.reviews.splice(tables.reviews.indexOf(mixed), 1);
   assert.equal((await cron('post-replies')).status, 200);
+  assert.equal(sensitive.status, 'pending');
+  assert.equal(sensitive.posted_to_google_at ?? null, null);
   assert.equal(revoked.status, 'pending');
   assert.match(revoked.attention_reason, /switched off/);
   assert.equal(attempts, 3);
