@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   alternates: { canonical: BASE },
   openGraph: {
     title: "Zero Clicks — Reputation Manager",
-    description: "Google review replies, drafted for your venue. Read, refine and approve. Get back to your guests.",
+    description: "Routine Google reviews get a reply when you opt in. Flagged reviews wait in your private owner inbox.",
     url: BASE,
     siteName: "Zero Clicks",
     locale: "en_GB",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Zero Clicks — Reputation Manager",
-    description: "Google review replies for UK hospitality, with owner approval before publication.",
+    description: "Automatic replies for routine Google reviews, with owner approval for flagged concerns.",
     images: ["/opengraph-image"],
   },
   robots: { index: true, follow: true },

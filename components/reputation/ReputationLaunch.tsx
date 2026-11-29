@@ -9,6 +9,7 @@ import VenueEnquiry from "./VenueEnquiry";
 import s from "./ReputationLaunch.module.css";
 import e from "./Editorial.module.css";
 import paper from "./PaperDesk.module.css";
+import { FOOTER } from "@/lib/content";
 
 type Page = "home" | "product" | "demo" | "pricing" | "process" | "contact";
 const enquiry = "/contact?service=Reputation%20Manager";
@@ -74,7 +75,7 @@ function Footer() {
         <Link href="/privacy">Privacy</Link>
         <Link href="/terms">Terms</Link>
       </nav>
-      <p>Google review replies for UK pubs and restaurants.</p>
+      <p>{FOOTER.copyright} Google review replies for UK pubs and restaurants.</p>
     </footer>
   );
 }

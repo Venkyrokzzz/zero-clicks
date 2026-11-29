@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
   title: "Terms of Service — Zero Clicks",
@@ -9,7 +8,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: false },
 };
 
-const LAST_UPDATED = "15 May 2026";
+const LAST_UPDATED = "29 November 2026";
 
 export default function TermsPage() {
   const h2Style: React.CSSProperties = {
@@ -51,34 +50,36 @@ export default function TermsPage() {
 
           <h2 style={h2Style}>1. The Service</h2>
           <p style={pStyle}>
-            Zero Clicks provides automated Google review reply drafting and management for UK hospitality
-            businesses. The service connects to your Google Business Profile via OAuth, detects new reviews,
-            and generates draft replies using AI. You review and approve replies via your Zero Clicks dashboard
-            before they are posted, unless you have enabled the auto-send feature for positive reviews.
+            Zero Clicks manages Google review replies for UK hospitality businesses. After you connect an
+            authorised Google Business Profile, the service imports reviews and prepares replies. If you
+            explicitly enable automatic publishing for a venue, routine replies at any star rating can be
+            posted to Google without individual approval. Reviews flagged for attention stay as private
+            drafts until you review and approve them. You can change the venue setting in your dashboard.
           </p>
 
           <h2 style={h2Style}>2. Trial Period</h2>
           <p style={pStyle}>
-            New clients receive a 30-day free trial. No payment is required during the trial. At the end of
-            the trial period, continued use of the service requires a paid subscription. We will notify you
-            by email at least 7 days before your trial expires. You may cancel at any time during the trial
-            at no cost.
+            Eligible new client accounts receive a 30-day trial starting when the account is created.
+            No payment is required to start that trial. Continued use after it ends requires an active
+            subscription. Your dashboard shows your trial and subscription status.
           </p>
 
           <h2 style={h2Style}>3. Fees and Payment</h2>
           <p style={pStyle}>
-            Our pricing is a one-off setup fee of £499 plus a monthly subscription of £55 per month (Standard) or £75 per month (Pro),
-            per venue. Prices are exclusive of VAT (we are not currently VAT registered). Monthly subscriptions
-            are billed in advance. Invoices are issued on the first of each month. Payment is due within 14 days
-            of the invoice date. We reserve the right to suspend the service for accounts overdue by more than
-            30 days.
+            The price and any setup fee for your chosen plan are shown before you confirm payment in
+            Stripe Checkout. The current public plans include Founding at £35 per month with no setup fee
+            for eligible venues, and Standard at £55 per month plus a £499 one-time setup fee. Founding
+            checkout becomes available after the venue&apos;s first successful Google reply. Subscriptions
+            renew according to the billing period shown at checkout. Billing and payment history are
+            available from the Stripe customer portal linked in your dashboard.
           </p>
 
           <h2 style={h2Style}>4. Your Responsibilities</h2>
           <p style={pStyle}>
             You are responsible for: (a) ensuring you have the right to connect your Google Business Profile
-            to our service; (b) reviewing AI-generated draft replies before approving them for posting;
-            (c) ensuring any replies posted comply with Google&apos;s review policies and applicable UK law;
+            to our service; (b) deciding whether to enable automatic publishing for each venue and
+            checking replies held for attention; (c) ensuring replies comply with Google&apos;s review
+            policies and applicable UK law;
             (d) keeping your account credentials secure.
           </p>
           <p style={pStyle}>
@@ -89,18 +90,19 @@ export default function TermsPage() {
 
           <h2 style={h2Style}>5. AI-Generated Content</h2>
           <p style={pStyle}>
-            Zero Clicks uses large language model AI (Anthropic Claude) to draft review replies. AI-generated
-            content is a starting point, not a finished product. We do not guarantee that drafts will be
-            factually accurate, tonally appropriate for every situation, or free from errors. You are
-            responsible for reviewing all drafts before approval. We accept no liability for replies
-            posted without human review.
+            Zero Clicks uses Google Gemini where available to prepare replies to written reviews, with
+            built-in wording as a fallback. Rating-only reviews use built-in wording. Automated checks
+            route some reviews for your attention, but neither AI nor these checks can guarantee that
+            every reply is accurate or appropriate. If you enable automatic publishing, routine replies
+            may be posted without your review. You should monitor published replies and adjust or pause
+            automatic publishing if it does not suit your venue.
           </p>
 
           <h2 style={h2Style}>6. Google Business Profile Access</h2>
           <p style={pStyle}>
             To use the service, you grant Zero Clicks limited OAuth access to your Google Business Profile
-            for the sole purpose of reading reviews and posting replies. We do not access, modify, or store
-            any other data from your Google account. You may revoke this access at any time via your
+            to read reviews and post replies for a venue you authorise. We also use the Google account
+            email and location details needed to manage that connection. You may revoke access via your
             Zero Clicks dashboard or directly via your Google account settings at
             myaccount.google.com/permissions.
           </p>
@@ -108,19 +110,19 @@ export default function TermsPage() {
           <h2 style={h2Style}>7. Data and Confidentiality</h2>
           <p style={pStyle}>
             We process review text, reviewer names, and your business details to provide the service.
-            This data is stored securely on UK/EU infrastructure (Supabase, Vercel). We do not sell,
-            share, or disclose your data to third parties except as required to operate the service
-            (Anthropic Claude API for reply generation — no data is retained by Anthropic after processing).
+            We use service providers to host the site, manage accounts and billing, store records,
+            and generate replies. We do not sell your personal data.
             Full details are in our <a href="/privacy" style={{ color: "var(--accent)" }}>Privacy Policy</a>.
           </p>
 
           <h2 style={h2Style}>8. Cancellation</h2>
           <p style={pStyle}>
-            You may cancel your subscription at any time by emailing
-            {" "}<a href="mailto:zeroclicks.hq@gmail.com" style={{ color: "var(--accent)" }}>zeroclicks.hq@gmail.com</a>.
-            Cancellations take effect at the end of the current billing month. We do not offer refunds
-            for partial months. On cancellation, your data is retained for 30 days then permanently deleted.
-            You may request immediate deletion at any time.
+            You can manage or cancel an active subscription through the billing portal linked from your
+            dashboard, or contact us at{" "}
+            <a href="mailto:zeroclicks.hq@gmail.com" style={{ color: "var(--accent)" }}>zeroclicks.hq@gmail.com</a>.
+            The effective cancellation date and any remaining paid access are shown by Stripe. You can
+            disconnect Google in your dashboard and ask us to delete account data, subject to records
+            we must retain for legal or accounting reasons.
           </p>
 
           <h2 style={h2Style}>9. Limitation of Liability</h2>

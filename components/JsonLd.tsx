@@ -26,7 +26,7 @@ const data = {
       "@id": `${BASE}/#website`,
       url: BASE,
       name: "Zero Clicks",
-      description: "Reputation Manager: Google review drafts and owner-approved replies for UK hospitality.",
+      description: "Reputation Manager: automatic replies to routine Google reviews and owner approval for flagged concerns in UK hospitality.",
       publisher: { "@id": `${BASE}/#organisation` },
     },
   ],

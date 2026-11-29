@@ -74,7 +74,7 @@ export default function Footer() {
             margin: 0,
           }}
         >
-          {FOOTER.copyright} · Built with n8n + Claude AI · London
+          {FOOTER.copyright} Google review replies for UK pubs and restaurants.
         </p>
       </div>
     </footer>

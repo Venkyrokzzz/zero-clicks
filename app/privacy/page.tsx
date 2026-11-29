@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -9,7 +8,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: false },
 };
 
-const LAST_UPDATED = "18 April 2026";
+const LAST_UPDATED = "29 November 2026";
 
 export default function PrivacyPage() {
   const h2Style: React.CSSProperties = {
@@ -51,35 +50,43 @@ export default function PrivacyPage() {
 
           <h2 style={h2Style}>1. What we collect</h2>
           <p style={pStyle}>
-            <strong>Contact form &amp; chat widget:</strong> Your name, email address, and the message you send us.
-            This is used solely to respond to your enquiry.
+            <strong>Enquiries:</strong> Your name, email address, venue details and the message you send us.
+            We use these details to respond to your enquiry and arrange onboarding if you ask us to.
           </p>
           <p style={pStyle}>
             <strong>Call requests:</strong> When you request a call, we collect the contact details and availability you submit so we can respond directly by email.
           </p>
           <p style={pStyle}>
-            <strong>Analytics:</strong> We use Vercel Analytics to collect anonymous, aggregated pageview data
-            (page URL, referrer, country, device type). No cookies are set. No personal data is stored.
-            UTM parameters you include in URLs may be recorded as part of the session source.
+            <strong>Site analytics:</strong> Vercel Analytics records page visits and basic technical and
+            referral information so we can understand use of the site. Links containing tracking parameters
+            may be included in that information.
           </p>
           <p style={pStyle}>
-            <strong>Google OAuth (clients only):</strong> If you connect your Google Business Profile as a client,
-            we store an OAuth access token to post review replies on your behalf. This token is encrypted
-            at rest and never shared with third parties.
+            <strong>Client accounts and Google connection:</strong> Clerk handles sign-in. We store your account
+            and venue details, the Google account email and OAuth access and refresh tokens needed to read
+            reviews and publish replies for the venue you connect. We also store review text, rating,
+            reviewer name, generated drafts and publication status in our client database.
+          </p>
+          <p style={pStyle}>
+            <strong>Billing:</strong> Stripe processes subscription checkout and billing. We store the
+            Stripe customer ID and subscription status needed to manage access; payment details are entered
+            with Stripe.
           </p>
 
           <h2 style={h2Style}>2. How we use your data</h2>
           <p style={pStyle}>
-            We use your contact details to reply to enquiries and, with your agreement, to onboard you
-            as a client. We do not send marketing emails without your explicit consent. We do not sell
-            your data to anyone.
+            We use enquiry details to reply and arrange requested calls. For clients, we use account,
+            billing, Google review and connection data to operate the review reply service, show the owner
+            inbox and maintain an audit of replies. Review text may be sent to our AI provider to generate
+            a reply. We do not sell your personal data.
           </p>
 
           <h2 style={h2Style}>3. Data storage &amp; retention</h2>
           <p style={pStyle}>
-            Enquiry data (name, email, message) is retained for up to 12 months, then deleted.
-            Client OAuth tokens are deleted immediately upon offboarding. Analytics data is aggregate
-            and non-personal — it is retained indefinitely.
+            Enquiries are scheduled for deletion after 12 months. Disconnecting Google deletes the
+            connection record and its stored tokens. Account, billing and review records may be retained
+            while needed to operate the service or meet legal obligations. Contact us to request deletion
+            of personal data associated with your account.
           </p>
 
           <h2 style={h2Style}>4. Third-party services</h2>
@@ -87,11 +94,13 @@ export default function PrivacyPage() {
             We use the following third-party services to operate the site:
           </p>
           <ul style={{ ...pStyle, paddingLeft: "20px" }}>
-            <li>Resend — sends us email notifications for contact form submissions</li>
-            <li>Supabase — stores contact form enquiries in our private admin inbox so we can respond</li>
-            <li>Vercel — hosting and anonymous analytics</li>
-            <li>n8n (self-hosted) — automation workflows for client review replies</li>
-            <li>Anthropic Claude API — AI-generated reply drafts (no personal data stored by Anthropic)</li>
+            <li>Clerk — account sign-in and session management</li>
+            <li>Google Business Profile APIs — review import and reply publication for connected venues</li>
+            <li>Google Gemini — AI reply generation when enabled; otherwise the service uses its built-in wording</li>
+            <li>Supabase — client accounts, review records and contact enquiries</li>
+            <li>Stripe — subscription checkout and billing</li>
+            <li>Vercel — website hosting and site analytics</li>
+            <li>Resend — contact form email notifications when configured</li>
           </ul>
 
           <h2 style={h2Style}>5. Your rights</h2>
@@ -100,14 +109,15 @@ export default function PrivacyPage() {
             hold about you. You can also object to processing or request a data export. To exercise
             any of these rights, email us at{" "}
             <a href="mailto:zeroclicks.hq@gmail.com" style={{ color: "var(--accent)" }}>zeroclicks.hq@gmail.com</a>.
-            We will respond within 30 days.
+            We will respond within one month. You can also complain to the UK Information
+            Commissioner&apos;s Office at <a href="https://ico.org.uk/make-a-complaint/" style={{ color: "var(--accent)" }}>ico.org.uk</a>.
           </p>
 
           <h2 style={h2Style}>6. Cookies</h2>
           <p style={pStyle}>
-            The Zero Clicks website does not use tracking or advertising cookies. We store a single
-            key in <code>localStorage</code> to remember your dark/light theme preference. This is
-            not transmitted to any server.
+            Clerk uses cookies and similar storage to keep you signed in and protect your account.
+            We also store a <code>localStorage</code> preference for your light or dark theme.
+            We do not use advertising cookies.
           </p>
 
           <h2 style={h2Style}>7. Contact</h2>
