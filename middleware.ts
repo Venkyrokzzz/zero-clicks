@@ -29,7 +29,12 @@ export default clerkMiddleware(
     }
 
     if (isProtectedRoute(req)) {
-      await auth.protect();
+      const { userId } = await auth();
+      if (!userId) {
+        const signIn = new URL("/sign-in", req.url);
+        signIn.searchParams.set("redirect_url", req.nextUrl.pathname + req.nextUrl.search);
+        return NextResponse.redirect(signIn);
+      }
     }
 
     if (isAdminRoute(req)) {
