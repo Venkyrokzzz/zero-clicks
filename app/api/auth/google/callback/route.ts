@@ -140,6 +140,12 @@ export async function GET(req: NextRequest) {
   if (profileError) return failure("db_error");
   if (!profile) return failure("profile_required");
 
+  // A fresh OAuth grant requires a fresh automatic-publishing opt-in.
+  const { error: consentError } = await supabase.from("settings")
+    .update({ auto_publish_venue: null, auto_publish_enabled_at: null })
+    .eq("clerk_user_id", userId);
+  if (consentError) return failure("db_error");
+
   const { error: dbError } = await supabase.from("google_connections").upsert(
     {
       clerk_user_id: userId,

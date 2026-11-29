@@ -81,7 +81,7 @@ test('new customer signs up, activates Founding, connects, and publishes an appr
             const columns = options.onConflict.split(',');
             const previous = rows.find(row => columns.every(column => row[column] === value[column]));
             if (previous && options.ignoreDuplicates) return Promise.resolve(resolveResult({ data: [], error: null }));
-            const row = previous ?? { id: `fixture-${rows.length + 1}` };
+            const row = previous ?? { id: `fixture-${rows.length + 1}`, created_at: new Date().toISOString() };
             if (table === 'reviews' && !previous) row.publication_blocked = false;
             Object.assign(row, value);
             if (!previous) rows.push(row);
@@ -232,6 +232,7 @@ test('new customer signs up, activates Founding, connects, and publishes an appr
       return Response.json({ reviews: [{
         name: 'accounts/123/locations/456/reviews/' + incomingReviewId, reviewId: incomingReviewId,
         starRating: incomingReviewId === 'r1' ? 'FIVE' : 'FOUR', comment: incomingReviewId === 'r1' ? '' : 'Great food', reviewer: { displayName: 'Test guest' },
+        createTime: new Date(Date.now() - (incomingReviewId === 'archived' ? 29 : 0) * 86400000).toISOString(),
         reviewReply: incomingGoogleReply,
       }] });
     }
@@ -775,6 +776,34 @@ test('new customer signs up, activates Founding, connects, and publishes an appr
     assert.equal(classifyReview(rating, review_text).disposition, expectedDisposition);
     assert.match(outcome.text, expectedWording, review_text);
   }
+
+  // Scheduled retention removes API content and does not reimport old reviews.
+  const expired = {
+    id: 'expired-row', clerk_user_id: 'fixture', platform: 'google',
+    created_at: new Date(Date.now() - 29 * 86400000).toISOString(),
+    external_id: 'expired', reviewer_name: 'Old guest', rating: 4,
+    review_text: 'Old review', draft_response: 'Old draft', replied_text: 'Old reply',
+    google_review_resource: 'accounts/123/locations/456/reviews/expired',
+    status: 'approved', publication_blocked: false, posted_to_google_at: null,
+  };
+  tables.reviews.push(expired);
+  incomingReviewId = 'archived';
+  const beforeRetention = tables.reviews.length;
+  assert.equal((await cron('poll-reviews')).status, 200);
+  assert.equal(tables.reviews.length, beforeRetention);
+  assert.equal(expired.external_id, null);
+  assert.equal(expired.review_text, null);
+  assert.equal(expired.draft_response, null);
+  assert.equal(expired.replied_text, null);
+  assert.equal(expired.google_review_resource, null);
+  assert.equal(expired.publication_blocked, true);
+  assert.equal((await cron('post-replies')).status, 200);
+
+  assert.equal((await setAuto(true)).status, 200);
+  assert.equal((await integration.DELETE()).status, 200);
+  assert.equal(storedConsent.auto_publish_venue, null);
+  assert.equal(storedConsent.auto_publish_enabled_at, null);
+  assert.equal((await (await settings.GET()).json()).autoPublishRoutine, false);
 
 
 });

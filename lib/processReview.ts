@@ -215,6 +215,6 @@ export async function processReview(body: Record<string, unknown>, { legacy = fa
     return result({ error: upsertError.message }, { status: 500 })
   }
 
-  console.log('[process-review] Review saved for', clerk_user_id, '| external_id:', external_id, '| auto_sent:', autoSent)
+  console.log('[process-review] Review saved for', clerk_user_id, '| auto_sent:', autoSent)
   return result({ success: true, auto_sent: autoSent })
 }

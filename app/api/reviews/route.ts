@@ -35,6 +35,7 @@ export async function GET() {
       .from("reviews")
       .select(REVIEW_PUBLIC_FIELDS)
       .eq("clerk_user_id", userId)
+      .not("external_id", "is", null)
       .order("created_at", { ascending: false }),
     supabase
       .from("settings")

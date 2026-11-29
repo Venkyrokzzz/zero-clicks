@@ -64,8 +64,9 @@ export default function PrivacyPage() {
           <p style={pStyle}>
             <strong>Client accounts and Google connection:</strong> Clerk handles sign-in. We store your account
             and venue details, the Google account email and OAuth access and refresh tokens needed to read
-            reviews and publish replies for the venue you connect. We also store review text, rating,
-            reviewer name, generated drafts and publication status in our client database.
+            reviews and publish replies for the venue you connect. We receive review text, rating,
+            reviewer name and review identifiers from the Google Business Profile account you authorise.
+            We store those details, generated drafts and publication status in our client database.
           </p>
           <p style={pStyle}>
             <strong>Billing:</strong> Stripe processes subscription checkout and billing. We store the
@@ -77,16 +78,22 @@ export default function PrivacyPage() {
           <p style={pStyle}>
             We use enquiry details to reply and arrange requested calls. For clients, we use account,
             billing, Google review and connection data to operate the review reply service, show the owner
-            inbox and maintain an audit of replies. Review text may be sent to our AI provider to generate
-            a reply. We do not sell your personal data.
+            inbox and maintain an audit of replies. Review text, rating and venue context may be sent to
+            Google Gemini to generate a reply when AI drafting is enabled; the reviewer name is not included
+            in that request. The business owner chooses
+            whether to authorise automatic posting of routine replies; reviews needing attention remain
+            for owner approval. We do not sell your personal data.
           </p>
 
           <h2 style={h2Style}>3. Data storage &amp; retention</h2>
           <p style={pStyle}>
             Enquiries are scheduled for deletion after 12 months. Disconnecting Google deletes the
-            connection record and its stored tokens. Account, billing and review records may be retained
-            while needed to operate the service or meet legal obligations. Contact us to request deletion
-            of personal data associated with your account.
+            connection record and its stored tokens and switches off automatic posting. Google-sourced
+            review details and generated reply text are cleared from our active database after 28 days;
+            non-content activity records, such as whether a reply was sent and when, may remain while
+            needed to operate the account or meet legal obligations. Account and billing records may
+            also be retained while needed for those purposes. Contact us to request deletion of personal
+            data associated with your account.
           </p>
 
           <h2 style={h2Style}>4. Third-party services</h2>

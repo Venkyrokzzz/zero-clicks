@@ -31,7 +31,7 @@ export async function GET() {
   const venue = await getVenue(userId).catch(() => null)
   return NextResponse.json({
     tone: data.tone, signature: data.signature, flag_negative: data.flag_negative,
-    autoPublishRoutine: Boolean(data.auto_publish_venue && data.auto_publish_enabled_at && (!venue || data.auto_publish_venue === venue)),
+    autoPublishRoutine: Boolean(data.auto_publish_venue && data.auto_publish_enabled_at && venue === data.auto_publish_venue),
     canEnableAutomaticPublishing: Boolean(venue) && reviewPublishingEnabled(),
   }, { headers: privateHeaders })
 }

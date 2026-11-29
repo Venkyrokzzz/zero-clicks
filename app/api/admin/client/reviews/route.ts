@@ -27,6 +27,7 @@ export async function GET(req: NextRequest) {
     .from('reviews')
     .select(ADMIN_REVIEW_FIELDS)
     .eq('clerk_user_id', id)
+    .not('external_id', 'is', null)
     .order('created_at', { ascending: false })
     .limit(100)
 

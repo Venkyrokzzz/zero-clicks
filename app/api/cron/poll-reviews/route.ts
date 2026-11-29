@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase'
 import { verifyToken } from '@/lib/verifyToken'
 import { getGoogleAccess, recordGoogleAuthFailure, GOOGLE_CONNECTION_FIELDS } from '@/lib/googleAccess'
 import { serviceAccess } from '@/lib/requireService'
+import { expiredGoogleReviewFields, googleReviewCutoff, isRecentGoogleReview } from '@/lib/googleReviewRetention'
 
 function toSentiment(rating: number) {
   if (rating >= 4) return 'POSITIVE'
@@ -21,6 +22,13 @@ export async function GET(req: NextRequest) {
   // Fetch all clients with a connected Google account
   const customer = new URL(req.url).searchParams.get('customer')
   if (!customer) {
+    const { error: retentionError } = await supabase.from('reviews').update(expiredGoogleReviewFields)
+      .eq('platform', 'google').or(`created_at.is.null,created_at.lt.${googleReviewCutoff()}`)
+      .not('external_id', 'is', null)
+    if (retentionError) {
+      console.error('[google] Could not enforce review retention', retentionError.code)
+      return NextResponse.json({ error: 'Review retention cleanup failed.' }, { status: 503 })
+    }
     const cutoff = new Date()
     cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 1)
     const { error } = await supabase.from('contact_enquiries').delete().lt('created_at', cutoff.toISOString())
@@ -66,6 +74,8 @@ export async function GET(req: NextRequest) {
         fetched += reviews.length
 
         for (const review of reviews) {
+          // Old reviews must not be imported again after their stored content expires.
+          if (!isRecentGoogleReview(review.createTime)) continue
           const external_id = review.reviewId ?? review.name
           if (!external_id) continue
           const resource = googleReviewResource(conn.account_id, conn.location_id, review.name ?? external_id)

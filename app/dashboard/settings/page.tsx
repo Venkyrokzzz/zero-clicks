@@ -98,6 +98,9 @@ export default function SettingsPage() {
         />
         {!settings.canEnableAutomaticPublishing && <p style={{ color: '#a1a1aa' }}>Automatic replies are paused until publishing is available and the Google venue is connected.</p>}
         <p style={{ color: '#a1a1aa' }}>Applies to reviews left after you turn it on. You can switch it off here.</p>
+        {settings.autoPublishRoutine && !savedAutoPublish && <p style={{ color: '#fbbf24' }}>
+          Saving this setting authorises Zero Clicks to publish routine replies to your connected Google Business Profile without reviewing each one. Reviews needing attention will wait for your approval.
+        </p>}
         <details>
           <summary>See the five rating-only replies</summary>
           <ul>

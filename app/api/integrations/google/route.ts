@@ -85,6 +85,13 @@ export async function POST(req: Request) {
         { error: "That location is not available to this Google account." },
         { status: 403 },
       );
+    if (connection.account_id !== selected.accountId || connection.location_id !== selected.locationId) {
+      const { error: consentError } = await supabase.from("settings")
+        .update({ auto_publish_venue: null, auto_publish_enabled_at: null })
+        .eq("clerk_user_id", userId);
+      if (consentError)
+        return NextResponse.json({ error: "Could not reset automatic replies for the new venue." }, { status: 500 });
+    }
     const { data: saved, error } = await supabase
       .from("google_connections")
       .update({
@@ -113,6 +120,14 @@ export async function DELETE() {
   const { userId } = await auth();
   if (!userId)
     return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
+
+  // Disconnect also withdraws consent to automatic publication. A later
+  // reconnection must not silently re-enable it for the same venue.
+  const { error: consentError } = await supabase.from("settings")
+    .update({ auto_publish_venue: null, auto_publish_enabled_at: null })
+    .eq("clerk_user_id", userId);
+  if (consentError)
+    return NextResponse.json({ error: "Could not turn off automatic replies." }, { status: 500 });
 
   const { error } = await supabase
     .from("google_connections")
